@@ -5,6 +5,9 @@ Dates are ISO 8601. Each completed task should add at least one entry.
 
 ## Unreleased
 
+- Declare input net kinds explicitly under `default_nettype none` for
+  Quartus Pro 25.3.1 compatibility (Task 0175).
+
 ## 2026-07-30
 
 ### Completed (Task 0174 — production-revision GPU sign-off)
