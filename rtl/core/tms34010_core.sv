@@ -42,12 +42,12 @@ module tms34010_core
   parameter bit          VCLK_CEN       = 1'b0
 )
 (
-  input  logic                                clk,
-  input  logic                                vclk_i,
-  input  logic                                rst,
-  input  logic                                vclk_rst_i,
-  input  logic                                video_hsync_n_i,
-  input  logic                                video_vsync_n_i,
+  input  wire logic                                clk,
+  input  wire logic                                vclk_i,
+  input  wire logic                                rst,
+  input  wire logic                                vclk_rst_i,
+  input  wire logic                                video_hsync_n_i,
+  input  wire logic                                video_vsync_n_i,
 
   // Architectural bit-addressed memory request/ack interface.
   output logic                                mem_req,
@@ -70,26 +70,26 @@ module tms34010_core
   output logic                                mem_is_io,
   output logic                                mem_io_we,
   output local_word_t                         mem_io_rdata,
-  input  logic [DATA_WIDTH-1:0]               mem_rdata,
-  input  logic                                mem_ack,
+  input  wire logic [DATA_WIDTH-1:0]               mem_rdata,
+  input  wire logic                                mem_ack,
   // The memory controller is still busy with a CPU request (a posted write
   // in progress). Used only with CYCLE_ACCURATE.
-  input  logic                                mem_busy,
+  input  wire logic                                mem_busy,
 
   // Emulation boundary. RUN/EMU is high for RUN and low for EMU; EMUA is
   // active low. The physical HLDA/EMUA phase multiplexing belongs in the
   // future pin/bus wrapper.
-  input  logic                                run_emu_n_i,
+  input  wire logic                                run_emu_n_i,
   output logic                                emua_n_o,
 
   // Synchronous four-register host boundary. The future pin-level wrapper
   // supplies bus timing/CDC and drives these request/ack transactions.
-  input  logic                                hcs_n_i,
-  input  logic                                host_req_i,
-  input  logic                                host_we_i,
-  input  host_reg_sel_t                       host_reg_i,
-  input  logic [1:0]                          host_be_i,
-  input  local_word_t                         host_wdata_i,
+  input  wire logic                                hcs_n_i,
+  input  wire logic                                host_req_i,
+  input  wire logic                                host_we_i,
+  input  wire host_reg_sel_t                       host_reg_i,
+  input  wire logic [1:0]                          host_be_i,
+  input  wire local_word_t                         host_wdata_i,
   output local_word_t                         host_rdata_o,
   output logic                                host_ack_o,
   output logic                                host_busy_o,
@@ -102,15 +102,15 @@ module tms34010_core
   output local_word_t                         host_mem_wdata_o,
   output logic                                host_mem_is_io_o,
   output local_word_t                         host_mem_io_rdata_o,
-  input  local_word_t                         host_mem_rdata_i,
-  input  logic                                host_mem_ack_i,
+  input  wire local_word_t                         host_mem_rdata_i,
+  input  wire logic                                host_mem_ack_i,
 
   // Interrupt-source boundary. LINT pins are raw asynchronous active-low
   // levels and are synchronized internally. The display set input remains a
   // core-clock pulse from its future integration wrapper.
-  input  logic                                lint1_n_i,
-  input  logic                                lint2_n_i,
-  input  logic                                dpyint_set_i,
+  input  wire logic                                lint1_n_i,
+  input  wire logic                                lint2_n_i,
+  input  wire logic                                dpyint_set_i,
 
   // Refresh-client boundary. The request is a one-core-clock underflow event;
   // the row and mode remain stable for that cycle. The future memory fabric
@@ -133,7 +133,7 @@ module tms34010_core
   // Screen-refresh client boundary. Request and payload remain stable until
   // the future memory/VRAM controller acknowledges the completed transfer.
   output logic                                screen_refresh_req_o,
-  input  logic                                screen_refresh_ack_i,
+  input  wire logic                                screen_refresh_ack_i,
   output logic [13:0]                         screen_refresh_srfaddr_o,
   output logic [15:0]                         screen_refresh_dpytap_o,
   output logic                                screen_refresh_org_o,

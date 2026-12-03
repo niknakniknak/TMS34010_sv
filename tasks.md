@@ -6574,6 +6574,25 @@ Commit:
 
 ---
 
+### Task 0175: Declare input port net kinds for Quartus Pro
+
+Status: complete
+Dependencies:
+- Task 0174
+Acceptance Criteria:
+- Declare the input net kind explicitly in the affected RTL under
+  `default_nettype none` (IEEE 1800, §23.2.2.3).
+- Preserve input data types, widths, and module behavior.
+Tests:
+- `scripts/lint.sh` passed with zero RTL diagnostics.
+- `tb_status_reg`, `tb_regfile`, and `tb_smoke` passed in Verilator.
+Docs:
+- `changelog.md`.
+Commit:
+- `a1f99684dbcdedcbb49cda6b5160c0dc77d5ff35` Declare input nets for Quartus Pro.
+
+---
+
 ## Task entry template (for future tasks)
 
 ```

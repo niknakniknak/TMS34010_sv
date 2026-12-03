@@ -69,21 +69,21 @@ module tms34010_io_regs
   parameter bit          VCLK_CEN       = 1'b0
 )
 (
-  input  logic                  clk,
-  input  logic                  vclk_i,
-  input  logic                  rst,
-  input  logic                  vclk_rst_i,
-  input  logic                  video_hsync_n_i,
-  input  logic                  video_vsync_n_i,
+  input  wire logic                  clk,
+  input  wire logic                  vclk_i,
+  input  wire logic                  rst,
+  input  wire logic                  vclk_rst_i,
+  input  wire logic                  video_hsync_n_i,
+  input  wire logic                  video_vsync_n_i,
 
   // Synchronous four-register host boundary. The Task 0153 host-bus wrapper
   // converts physical asynchronous pin cycles into this request/ack port.
-  input  logic                  hcs_n_i,          // reset strap: 0=run, 1=halt
-  input  logic                  host_req_i,
-  input  logic                  host_we_i,
-  input  host_reg_sel_t         host_reg_i,
-  input  logic [1:0]            host_be_i,
-  input  local_word_t           host_wdata_i,
+  input  wire logic                  hcs_n_i,          // reset strap: 0=run, 1=halt
+  input  wire logic                  host_req_i,
+  input  wire logic                  host_we_i,
+  input  wire host_reg_sel_t         host_reg_i,
+  input  wire logic [1:0]            host_be_i,
+  input  wire local_word_t           host_wdata_i,
   output local_word_t           host_rdata_o,
   output logic                  host_ack_o,
   output logic                  host_busy_o,
@@ -98,17 +98,17 @@ module tms34010_io_regs
   output local_word_t           host_mem_wdata_o,
   output logic                  host_mem_is_io_o,
   output local_word_t           host_mem_io_rdata_o,
-  input  local_word_t           host_mem_rdata_i,
-  input  logic                  host_mem_ack_i,
+  input  wire local_word_t           host_mem_rdata_i,
+  input  wire logic                  host_mem_ack_i,
 
-  input  logic                  req,      // access strobe
-  input  logic                  we,       // 1 = write, 0 = read
-  input  logic [ADDR_WIDTH-1:0] addr,     // full 32-bit bit-address
-  input  logic [ADDR_WIDTH-1:0] req_addr_i, // held address for req completion
-  input  logic [15:0]           wdata,
-  input  logic                  req_next_i, // same field crosses next I/O word
-  input  logic [ADDR_WIDTH-1:0] req_next_addr_i,
-  input  logic [15:0]           wdata_next_i,
+  input  wire logic                  req,      // access strobe
+  input  wire logic                  we,       // 1 = write, 0 = read
+  input  wire logic [ADDR_WIDTH-1:0] addr,     // full 32-bit bit-address
+  input  wire logic [ADDR_WIDTH-1:0] req_addr_i, // held address for req completion
+  input  wire logic [15:0]           wdata,
+  input  wire logic                  req_next_i, // same field crosses next I/O word
+  input  wire logic [ADDR_WIDTH-1:0] req_next_addr_i,
+  input  wire logic [15:0]           wdata_next_i,
 
   output logic [15:0]           rdata,    // selected register (0 if not I/O)
   output logic [15:0]           rdata_next, // following register for wide fields
@@ -141,15 +141,15 @@ module tms34010_io_regs
   output logic                  video_vsync_oe_o,
   output logic [15:0]           dpyadr_o, // live LNCNT/SRFADR state
   output logic                  screen_refresh_req_o, // held until ack
-  input  logic                  screen_refresh_ack_i,
+  input  wire logic                  screen_refresh_ack_i,
   output logic [13:0]           screen_refresh_srfaddr_o,
   output logic [15:0]           screen_refresh_dpytap_o,
   output logic                  screen_refresh_org_o,
-  input  logic                  nmi_clear,     // clear HSTCTLH.NMI after NMI entry
-  input  logic                  wvp_set,       // synchronous INTPEND.WVP set pulse
-  input  logic                  dpyint_set,    // synchronous INTPEND.DIP set pulse
-  input  logic                  lint1_n_i,     // asynchronous, active-low LINT1 pin
-  input  logic                  lint2_n_i      // asynchronous, active-low LINT2 pin
+  input  wire logic                  nmi_clear,     // clear HSTCTLH.NMI after NMI entry
+  input  wire logic                  wvp_set,       // synchronous INTPEND.WVP set pulse
+  input  wire logic                  dpyint_set,    // synchronous INTPEND.DIP set pulse
+  input  wire logic                  lint1_n_i,     // asynchronous, active-low LINT1 pin
+  input  wire logic                  lint2_n_i      // asynchronous, active-low LINT2 pin
 );
 
   // I/O-space decode: two MSBs = 11 and bits[29:9] = 0 (range C0000000-

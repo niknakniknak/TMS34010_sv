@@ -50,38 +50,38 @@
 module tms34010_video
   import tms34010_pkg::*;
 (
-  input  logic        clk,        // VCLK (video / pixel clock)
-  input  logic        rst,
-  input  logic        ce,         // clock enable: the state advances only when 1
+  input  wire logic        clk,        // VCLK (video / pixel clock)
+  input  wire logic        rst,
+  input  wire logic        ce,         // clock enable: the state advances only when 1
 
   // Horizontal timing registers.
-  input  logic [15:0] hesync,     // end of horizontal sync
-  input  logic [15:0] heblnk,     // end of horizontal blank (display starts)
-  input  logic [15:0] hsblnk,     // start of horizontal blank
-  input  logic [15:0] htotal,     // total - 1 line length (HCOUNT wrap)
+  input  wire logic [15:0] hesync,     // end of horizontal sync
+  input  wire logic [15:0] heblnk,     // end of horizontal blank (display starts)
+  input  wire logic [15:0] hsblnk,     // start of horizontal blank
+  input  wire logic [15:0] htotal,     // total - 1 line length (HCOUNT wrap)
   // Vertical timing registers.
-  input  logic [15:0] vesync,     // end of vertical sync
-  input  logic [15:0] veblnk,     // end of vertical blank
-  input  logic [15:0] vsblnk,     // start of vertical blank
-  input  logic [15:0] vtotal,     // total - frame length (VCOUNT wrap)
+  input  wire logic [15:0] vesync,     // end of vertical sync
+  input  wire logic [15:0] veblnk,     // end of vertical blank
+  input  wire logic [15:0] vsblnk,     // start of vertical blank
+  input  wire logic [15:0] vtotal,     // total - frame length (VCOUNT wrap)
   // Display-interrupt scan line.
-  input  logic [15:0] dpyint,
-  input  logic        display_enable, // DPYCTL.ENV
-  input  logic        noninterlaced,  // DPYCTL.NIL
-  input  logic        disable_external_video, // DPYCTL.DXV
-  input  logic        hsync_direction, // DPYCTL.HSD: 1=output
+  input  wire logic [15:0] dpyint,
+  input  wire logic        display_enable, // DPYCTL.ENV
+  input  wire logic        noninterlaced,  // DPYCTL.NIL
+  input  wire logic        disable_external_video, // DPYCTL.DXV
+  input  wire logic        hsync_direction, // DPYCTL.HSD: 1=output
 
   // Original active-low synchronization pins. They may be asynchronous to
   // VCLK and are consumed only when the DPYCTL direction selects an input.
-  input  logic        hsync_n_i,
-  input  logic        vsync_n_i,
+  input  wire logic        hsync_n_i,
+  input  wire logic        vsync_n_i,
 
   // Processor counter writes arrive as destination-domain pulses from the
   // Task 0155 coherent command mailbox.
-  input  logic        hcount_load,
-  input  logic [15:0] hcount_wdata,
-  input  logic        vcount_load,
-  input  logic [15:0] vcount_wdata,
+  input  wire logic        hcount_load,
+  input  wire logic [15:0] hcount_wdata,
+  input  wire logic        vcount_load,
+  input  wire logic [15:0] vcount_wdata,
 
   output logic [15:0] hcount,
   output logic [15:0] vcount,

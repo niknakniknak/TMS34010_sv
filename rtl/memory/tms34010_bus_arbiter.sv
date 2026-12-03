@@ -37,41 +37,41 @@
 module tms34010_bus_arbiter
   import tms34010_pkg::*;
 (
-  input  logic                          clk,
-  input  logic                          rst,
+  input  wire logic                          clk,
+  input  wire logic                          rst,
 
-  input  logic                          hold_req_i,
+  input  wire logic                          hold_req_i,
   output logic                          hold_ack_o,
 
-  input  logic                          screen_req_i,
-  input  logic [13:0]                   screen_srfaddr_i,
-  input  logic [15:0]                   screen_dpytap_i,
-  input  logic                          screen_org_i,
+  input  wire logic                          screen_req_i,
+  input  wire logic [13:0]                   screen_srfaddr_i,
+  input  wire logic [15:0]                   screen_dpytap_i,
+  input  wire logic                          screen_org_i,
   output logic                          screen_ack_o,
 
-  input  logic                          dram_req_i,
-  input  logic [7:0]                    dram_row_i,
-  input  logic                          dram_cbr_i,
+  input  wire logic                          dram_req_i,
+  input  wire logic [7:0]                    dram_row_i,
+  input  wire logic                          dram_cbr_i,
   output logic                          dram_ack_o,
 
-  input  logic                          host_req_i,
-  input  logic                          host_we_i,
-  input  logic [ADDR_WIDTH-1:0]         host_addr_i,
-  input  local_word_t                   host_wdata_i,
-  input  logic                          host_io_i,
-  input  local_word_t                   host_io_rdata_i,
+  input  wire logic                          host_req_i,
+  input  wire logic                          host_we_i,
+  input  wire logic [ADDR_WIDTH-1:0]         host_addr_i,
+  input  wire local_word_t                   host_wdata_i,
+  input  wire logic                          host_io_i,
+  input  wire local_word_t                   host_io_rdata_i,
   output local_word_t                   host_rdata_o,
   output logic                          host_ack_o,
 
-  input  logic                          cpu_req_i,
-  input  logic                          cpu_we_i,
-  input  logic [ADDR_WIDTH-1:0]         cpu_addr_i,
-  input  local_word_t                   cpu_wdata_i,
-  input  logic                          cpu_io_i,
-  input  local_word_t                   cpu_io_rdata_i,
-  input  logic                          cpu_iaq_i,
-  input  logic                          cpu_srt_i,
-  input  logic                          cpu_rmw_lock_i,
+  input  wire logic                          cpu_req_i,
+  input  wire logic                          cpu_we_i,
+  input  wire logic [ADDR_WIDTH-1:0]         cpu_addr_i,
+  input  wire local_word_t                   cpu_wdata_i,
+  input  wire logic                          cpu_io_i,
+  input  wire local_word_t                   cpu_io_rdata_i,
+  input  wire logic                          cpu_iaq_i,
+  input  wire logic                          cpu_srt_i,
+  input  wire logic                          cpu_rmw_lock_i,
   output local_word_t                   cpu_rdata_o,
   output logic                          cpu_ack_o,
   output logic                          cpu_restart_o,
@@ -87,8 +87,8 @@ module tms34010_bus_arbiter
   output logic [15:0]                   cycle_dpytap_o,
   output logic                          cycle_screen_org_o,
   output logic [7:0]                    cycle_dram_row_o,
-  input  local_word_t                   cycle_rdata_i,
-  input  logic                          cycle_ack_i
+  input  wire local_word_t                   cycle_rdata_i,
+  input  wire logic                          cycle_ack_i
 );
 
   typedef enum logic [2:0] {

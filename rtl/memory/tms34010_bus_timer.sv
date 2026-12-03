@@ -35,18 +35,18 @@ module tms34010_bus_timer
   parameter bit          ENABLE         = 1'b0,
   parameter int unsigned CLKS_PER_STATE = 1
 )(
-  input  logic        clk,
-  input  logic        rst,
+  input  wire logic        clk,
+  input  wire logic        rst,
 
-  input  logic        req_i,
-  input  logic        cpu_cycle_i,   // req_i is a CPU cycle
-  input  logic [7:0]  cpu_age_i,     // clocks since the CPU request's state began
+  input  wire logic        req_i,
+  input  wire logic        cpu_cycle_i,   // req_i is a CPU cycle
+  input  wire logic [7:0]  cpu_age_i,     // clocks since the CPU request's state began
   output logic        ack_o,
   output local_word_t rdata_o,
 
   output logic        ext_req_o,
-  input  logic        ext_ack_i,
-  input  local_word_t ext_rdata_i
+  input  wire logic        ext_ack_i,
+  input  wire local_word_t ext_rdata_i
 );
 
   generate
