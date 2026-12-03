@@ -40,16 +40,16 @@ module tms34010_pc
 #(
   parameter logic [ADDR_WIDTH-1:0] RESET_VALUE = RESET_PC
 )(
-  input  logic                            clk,
-  input  logic                            rst,
+  input  wire logic                            clk,
+  input  wire logic                            rst,
 
   // Absolute jump / load.
-  input  logic                            load_en,
-  input  logic [ADDR_WIDTH-1:0]           load_value,
+  input  wire logic                            load_en,
+  input  wire logic [ADDR_WIDTH-1:0]           load_value,
 
   // Forward advance by amount (bits).
-  input  logic                            advance_en,
-  input  logic [PC_ADVANCE_WIDTH-1:0]     advance_amount,
+  input  wire logic                            advance_en,
+  input  wire logic [PC_ADVANCE_WIDTH-1:0]     advance_amount,
 
   output logic [ADDR_WIDTH-1:0]           pc_o
 );

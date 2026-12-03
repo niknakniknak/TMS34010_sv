@@ -28,17 +28,17 @@
 module tms34010_host_if
   import tms34010_pkg::*;
 (
-  input  logic                      clk,
-  input  logic                      rst,
+  input  wire logic                      clk,
+  input  wire logic                      rst,
 
   // Completed-cycle synchronous host-register request. The requester holds
   // req and payload stable until ack, then deasserts req before the next
   // transaction. be_i[0] selects bits 7:0; be_i[1] selects bits 15:8.
-  input  logic                      host_req_i,
-  input  logic                      host_we_i,
-  input  host_reg_sel_t             host_reg_i,
-  input  logic [1:0]                host_be_i,
-  input  local_word_t               host_wdata_i,
+  input  wire logic                      host_req_i,
+  input  wire logic                      host_we_i,
+  input  wire host_reg_sel_t             host_reg_i,
+  input  wire logic [1:0]                host_be_i,
+  input  wire local_word_t               host_wdata_i,
   output local_word_t               host_rdata_o,
   output logic                      host_ack_o,
   output logic                      host_busy_o,
@@ -48,22 +48,22 @@ module tms34010_host_if
   output logic                      ctl_we_o,
   output logic [1:0]                ctl_be_o,
   output local_word_t               ctl_wdata_o,
-  input  local_word_t               ctl_rdata_i,
-  input  local_word_t               hstctlh_i,
+  input  wire local_word_t               ctl_rdata_i,
+  input  wire local_word_t               hstctlh_i,
 
   // Processor-side HSTADR/HSTDATA access. A processor write is a completed
   // on-chip I/O write pulse and has no indirect-memory side effect.
-  input  logic                      cpu_we_i,
-  input  host_reg_sel_t             cpu_reg_i,
-  input  local_word_t               cpu_wdata_i,
+  input  wire logic                      cpu_we_i,
+  input  wire host_reg_sel_t             cpu_reg_i,
+  input  wire local_word_t               cpu_wdata_i,
   output local_word_t               cpu_rdata_o,
 
   // The host-indirect client's completed on-chip I/O access to HSTADR or
   // HSTDATA. It reaches the same architectural storage as the processor port;
   // the read view is independent so a waiting CPU request remains observable.
-  input  logic                      indirect_io_we_i,
-  input  host_reg_sel_t             indirect_io_reg_i,
-  input  local_word_t               indirect_io_wdata_i,
+  input  wire logic                      indirect_io_we_i,
+  input  wire host_reg_sel_t             indirect_io_reg_i,
+  input  wire local_word_t               indirect_io_wdata_i,
   output local_word_t               indirect_io_rdata_o,
 
   // Held aligned 16-bit local-memory client.
@@ -71,8 +71,8 @@ module tms34010_host_if
   output logic                      local_we_o,
   output logic [ADDR_WIDTH-1:0]     local_addr_o,
   output local_word_t               local_wdata_o,
-  input  local_word_t               local_rdata_i,
-  input  logic                      local_ack_i
+  input  wire local_word_t               local_rdata_i,
+  input  wire logic                      local_ack_i
 );
 
   typedef enum logic [0:0] {

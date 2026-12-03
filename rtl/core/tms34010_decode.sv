@@ -31,7 +31,7 @@
 module tms34010_decode
   import tms34010_pkg::*;
 (
-  input  instr_word_t    instr,
+  input  wire instr_word_t    instr,
   output decoded_instr_t decoded
 );
 

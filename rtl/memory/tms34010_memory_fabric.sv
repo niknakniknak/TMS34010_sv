@@ -37,50 +37,50 @@ module tms34010_memory_fabric
   parameter int unsigned CLKS_PER_STATE = 8
 )
 (
-  input  logic                              clk,
-  input  logic                              rst,
+  input  wire logic                              clk,
+  input  wire logic                              rst,
 
-  input  logic                              cpu_field_req_i,
-  input  logic                              cpu_field_we_i,
-  input  logic [ADDR_WIDTH-1:0]             cpu_field_addr_i,
-  input  logic [FIELD_SIZE_WIDTH-1:0]       cpu_field_size_i,
-  input  logic [DATA_WIDTH-1:0]             cpu_field_wdata_i,
-  input  logic [DATA_WIDTH-1:0]             cpu_field_keep_i,
-  input  logic                              cpu_field_rmw_i,
+  input  wire logic                              cpu_field_req_i,
+  input  wire logic                              cpu_field_we_i,
+  input  wire logic [ADDR_WIDTH-1:0]             cpu_field_addr_i,
+  input  wire logic [FIELD_SIZE_WIDTH-1:0]       cpu_field_size_i,
+  input  wire logic [DATA_WIDTH-1:0]             cpu_field_wdata_i,
+  input  wire logic [DATA_WIDTH-1:0]             cpu_field_keep_i,
+  input  wire logic                              cpu_field_rmw_i,
   // CYCLE_ACCURATE: the request's data and keep mask arrive one clock after
   // it is taken (cpu_field_late_wdata_i/keep_i, valid in that clock).
-  input  logic                              cpu_field_late_i,
-  input  logic [DATA_WIDTH-1:0]             cpu_field_late_wdata_i,
-  input  logic [DATA_WIDTH-1:0]             cpu_field_late_keep_i,
-  input  logic                              cpu_field_iaq_i,
-  input  logic                              cpu_field_srt_i,
-  input  logic                              cpu_field_is_io_i,
-  input  logic                              cpu_field_io_we_i,
-  input  local_word_t                       cpu_field_io_rdata_i,
+  input  wire logic                              cpu_field_late_i,
+  input  wire logic [DATA_WIDTH-1:0]             cpu_field_late_wdata_i,
+  input  wire logic [DATA_WIDTH-1:0]             cpu_field_late_keep_i,
+  input  wire logic                              cpu_field_iaq_i,
+  input  wire logic                              cpu_field_srt_i,
+  input  wire logic                              cpu_field_is_io_i,
+  input  wire logic                              cpu_field_io_we_i,
+  input  wire local_word_t                       cpu_field_io_rdata_i,
   output logic [DATA_WIDTH-1:0]             cpu_field_rdata_o,
   output logic                              cpu_field_ack_o,
   output logic                              cpu_field_busy_o,   // a CPU request (or posted write) is in progress
 
-  input  logic                              host_req_i,
-  input  logic                              host_we_i,
-  input  logic [ADDR_WIDTH-1:0]             host_addr_i,
-  input  local_word_t                       host_wdata_i,
-  input  logic                              host_is_io_i,
-  input  local_word_t                       host_io_rdata_i,
+  input  wire logic                              host_req_i,
+  input  wire logic                              host_we_i,
+  input  wire logic [ADDR_WIDTH-1:0]             host_addr_i,
+  input  wire local_word_t                       host_wdata_i,
+  input  wire logic                              host_is_io_i,
+  input  wire local_word_t                       host_io_rdata_i,
   output local_word_t                       host_rdata_o,
   output logic                              host_ack_o,
 
-  input  logic                              screen_req_i,
-  input  logic [13:0]                       screen_srfaddr_i,
-  input  logic [15:0]                       screen_dpytap_i,
-  input  logic                              screen_org_i,
+  input  wire logic                              screen_req_i,
+  input  wire logic [13:0]                       screen_srfaddr_i,
+  input  wire logic [15:0]                       screen_dpytap_i,
+  input  wire logic                              screen_org_i,
   output logic                              screen_ack_o,
 
-  input  logic                              dram_req_i,
-  input  logic [7:0]                        dram_row_i,
-  input  logic                              dram_cbr_i,
+  input  wire logic                              dram_req_i,
+  input  wire logic [7:0]                        dram_row_i,
+  input  wire logic                              dram_cbr_i,
 
-  input  logic                              hold_req_i,
+  input  wire logic                              hold_req_i,
   output logic                              hold_ack_o,
 
   output logic                              cycle_req_o,
@@ -93,8 +93,8 @@ module tms34010_memory_fabric
   output logic [15:0]                       cycle_dpytap_o,
   output logic                              cycle_screen_org_o,
   output logic [7:0]                        cycle_dram_row_o,
-  input  local_word_t                       cycle_rdata_i,
-  input  logic                              cycle_ack_i
+  input  wire local_word_t                       cycle_rdata_i,
+  input  wire logic                              cycle_ack_i
 );
 
   logic                          cpu_request_done;

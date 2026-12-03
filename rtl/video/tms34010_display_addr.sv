@@ -37,26 +37,26 @@
 module tms34010_display_addr
   import tms34010_pkg::*;
 (
-  input  logic        clk,
-  input  logic        rst,
-  input  logic        ce,           // clock enable: the state advances only when 1
+  input  wire logic        clk,
+  input  wire logic        rst,
+  input  wire logic        ce,           // clock enable: the state advances only when 1
 
-  input  logic        hblank_start,
-  input  logic [15:0] vcount,
-  input  logic        odd_field,
-  input  logic [15:0] veblnk,
-  input  logic [15:0] vsblnk,
+  input  wire logic        hblank_start,
+  input  wire logic [15:0] vcount,
+  input  wire logic        odd_field,
+  input  wire logic [15:0] veblnk,
+  input  wire logic [15:0] vsblnk,
 
-  input  logic [15:0] dpystart,
-  input  logic [15:0] dpyctl,
-  input  logic [15:0] dpytap,
+  input  wire logic [15:0] dpystart,
+  input  wire logic [15:0] dpyctl,
+  input  wire logic [15:0] dpytap,
 
-  input  logic        dpyadr_load,
-  input  logic [15:0] dpyadr_wdata,
+  input  wire logic        dpyadr_load,
+  input  wire logic [15:0] dpyadr_wdata,
 
   output logic [15:0] dpyadr,
   output logic        refresh_req,
-  input  logic        refresh_ack,
+  input  wire logic        refresh_ack,
   output logic [13:0] refresh_srfaddr,
   output logic [15:0] refresh_dpytap,
   output logic        refresh_org

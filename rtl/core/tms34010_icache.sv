@@ -58,23 +58,23 @@ module tms34010_icache
 #(
   parameter bit ENABLE = 1'b0
 )(
-  input  logic                          clk,
-  input  logic                          rst,
-  input  logic                          cd_i,       // CONTROL.CD
-  input  logic                          cf_i,       // HSTCTL.CF
+  input  wire logic                          clk,
+  input  wire logic                          rst,
+  input  wire logic                          cd_i,       // CONTROL.CD
+  input  wire logic                          cf_i,       // HSTCTL.CF
 
   // CPU side.
-  input  logic                          c_req,
-  input  logic                          c_we,
-  input  logic [ADDR_WIDTH-1:0]         c_addr,
-  input  logic [FIELD_SIZE_WIDTH-1:0]   c_size,
-  input  logic [DATA_WIDTH-1:0]         c_wdata,
-  input  logic                          c_iaq,
-  input  logic                          c_ifetch,   // word addressed by the PC
-  input  logic [ADDR_WIDTH-1:0]         c_pc,       // the PC (= c_addr when c_ifetch)
-  input  logic                          c_srt,
-  input  logic                          c_is_io,
-  input  logic                          c_io_we,
+  input  wire logic                          c_req,
+  input  wire logic                          c_we,
+  input  wire logic [ADDR_WIDTH-1:0]         c_addr,
+  input  wire logic [FIELD_SIZE_WIDTH-1:0]   c_size,
+  input  wire logic [DATA_WIDTH-1:0]         c_wdata,
+  input  wire logic                          c_iaq,
+  input  wire logic                          c_ifetch,   // word addressed by the PC
+  input  wire logic [ADDR_WIDTH-1:0]         c_pc,       // the PC (= c_addr when c_ifetch)
+  input  wire logic                          c_srt,
+  input  wire logic                          c_is_io,
+  input  wire logic                          c_io_we,
   output logic                          c_ack,
   output logic [DATA_WIDTH-1:0]         c_rdata,
   output logic                          c_from_mem, // this ack's word came from memory
@@ -89,8 +89,8 @@ module tms34010_icache
   output logic                          m_srt,
   output logic                          m_is_io,
   output logic                          m_io_we,
-  input  logic                          m_ack,
-  input  logic [DATA_WIDTH-1:0]         m_rdata
+  input  wire logic                          m_ack,
+  input  wire logic [DATA_WIDTH-1:0]         m_rdata
 );
 
   generate

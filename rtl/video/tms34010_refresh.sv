@@ -30,11 +30,11 @@
 module tms34010_refresh #(
   parameter int unsigned CLKS_PER_STATE = 1
 ) (
-  input  logic        clk,
-  input  logic        rst,
-  input  logic [1:0]  rr,
-  input  logic        refcnt_load,
-  input  logic [15:0] refcnt_wdata,
+  input  wire logic        clk,
+  input  wire logic        rst,
+  input  wire logic [1:0]  rr,
+  input  wire logic        refcnt_load,
+  input  wire logic [15:0] refcnt_wdata,
 
   output logic [15:0] refcnt,
   output logic [7:0]  refresh_row,

@@ -13,10 +13,10 @@
 module tms34010_sync_bit_ce #(
   parameter logic RESET_VALUE = 1'b0
 )(
-  input  logic clk,
-  input  logic rst,
-  input  logic ce,
-  input  logic async_i,
+  input  wire logic clk,
+  input  wire logic rst,
+  input  wire logic ce,
+  input  wire logic async_i,
   output logic sync_o
 );
 

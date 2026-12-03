@@ -21,22 +21,22 @@
 module tms34010_screen_cdc
   import tms34010_pkg::*;
 (
-  input  logic        video_clk_i,
-  input  logic        video_ce_i,       // video-side clock enable (1 = every clock)
-  input  logic        video_rst_i,
-  input  logic        video_req_i,
-  input  logic [13:0] video_srfaddr_i,
-  input  logic [15:0] video_dpytap_i,
-  input  logic        video_org_i,
+  input  wire logic        video_clk_i,
+  input  wire logic        video_ce_i,       // video-side clock enable (1 = every clock)
+  input  wire logic        video_rst_i,
+  input  wire logic        video_req_i,
+  input  wire logic [13:0] video_srfaddr_i,
+  input  wire logic [15:0] video_dpytap_i,
+  input  wire logic        video_org_i,
   output logic        video_ack_o,
 
-  input  logic        core_clk_i,
-  input  logic        core_rst_i,
+  input  wire logic        core_clk_i,
+  input  wire logic        core_rst_i,
   output logic        core_req_o,
   output logic [13:0] core_srfaddr_o,
   output logic [15:0] core_dpytap_o,
   output logic        core_org_o,
-  input  logic        core_ack_i
+  input  wire logic        core_ack_i
 );
 
   typedef struct packed {

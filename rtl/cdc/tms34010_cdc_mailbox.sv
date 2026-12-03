@@ -21,17 +21,17 @@
 module tms34010_cdc_mailbox #(
   parameter int WIDTH = 1
 )(
-  input  logic                 src_clk_i,
-  input  logic                 src_rst_i,
-  input  logic                 src_ce_i,     // source-side clock enable (1 = every clock)
-  input  logic                 src_valid_i,
-  input  logic [WIDTH-1:0]     src_data_i,
+  input  wire logic                 src_clk_i,
+  input  wire logic                 src_rst_i,
+  input  wire logic                 src_ce_i,     // source-side clock enable (1 = every clock)
+  input  wire logic                 src_valid_i,
+  input  wire logic [WIDTH-1:0]     src_data_i,
   output logic                 src_ready_o,
   output logic                 src_accept_o,
 
-  input  logic                 dst_clk_i,
-  input  logic                 dst_rst_i,
-  input  logic                 dst_ce_i,     // destination-side clock enable (1 = every clock)
+  input  wire logic                 dst_clk_i,
+  input  wire logic                 dst_rst_i,
+  input  wire logic                 dst_ce_i,     // destination-side clock enable (1 = every clock)
   output logic [WIDTH-1:0]     dst_data_o,
   output logic                 dst_valid_o
 );

@@ -32,19 +32,19 @@
 module tms34010_field_sequencer
   import tms34010_pkg::*;
 (
-  input  logic                              clk,
-  input  logic                              rst,
+  input  wire logic                              clk,
+  input  wire logic                              rst,
 
-  input  logic                              field_req_i,
-  input  logic                              field_we_i,
-  input  logic [ADDR_WIDTH-1:0]             field_addr_i,
-  input  logic [FIELD_SIZE_WIDTH-1:0]       field_size_i,
-  input  logic [DATA_WIDTH-1:0]             field_wdata_i,
+  input  wire logic                              field_req_i,
+  input  wire logic                              field_we_i,
+  input  wire logic [ADDR_WIDTH-1:0]             field_addr_i,
+  input  wire logic [FIELD_SIZE_WIDTH-1:0]       field_size_i,
+  input  wire logic [DATA_WIDTH-1:0]             field_wdata_i,
   // Write only: field bits to keep (right-justified like the data). A word
   // with kept bits is read, merged and written, as a partial word is: the
   // memory controller's plane masking and transparency (13.3.2.5).
-  input  logic [DATA_WIDTH-1:0]             field_keep_i,
-  input  logic                              field_rmw_i,     // every word read-modify-write
+  input  wire logic [DATA_WIDTH-1:0]             field_keep_i,
+  input  wire logic                              field_rmw_i,     // every word read-modify-write
   output logic [DATA_WIDTH-1:0]             field_rdata_o,
   output logic                              field_ack_o,
 
@@ -52,9 +52,9 @@ module tms34010_field_sequencer
   output logic                              word_we_o,
   output logic [ADDR_WIDTH-1:0]             word_addr_o,
   output local_word_t                       word_wdata_o,
-  input  local_word_t                       word_rdata_i,
-  input  logic                              word_ack_i,
-  input  logic                              word_restart_i,
+  input  wire local_word_t                       word_rdata_i,
+  input  wire logic                              word_ack_i,
+  input  wire logic                              word_restart_i,
   output logic                              word_rmw_lock_o
 );
 
