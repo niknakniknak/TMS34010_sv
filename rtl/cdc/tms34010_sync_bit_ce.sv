@@ -8,7 +8,6 @@
 // tms34010_sync_bit.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_sync_bit_ce #(
   parameter logic RESET_VALUE = 1'b0

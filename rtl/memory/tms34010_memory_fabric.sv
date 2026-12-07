@@ -26,7 +26,6 @@
 //     (client priority, cycle completion, RMW atomicity, and HOLD restart).
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_memory_fabric
   import tms34010_pkg::*;

@@ -12,7 +12,6 @@
 // payload remain explicit for the pin wrapper.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_system
   import tms34010_pkg::*;

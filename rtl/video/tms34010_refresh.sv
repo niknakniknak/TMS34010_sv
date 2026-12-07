@@ -25,7 +25,6 @@
 // convention A0003.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_refresh #(
   parameter int unsigned CLKS_PER_STATE = 1

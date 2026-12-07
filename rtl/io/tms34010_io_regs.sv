@@ -56,7 +56,6 @@
 //   Figure 6-1 (I/O Register Memory Map), §6 "I/O Registers".
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 module tms34010_io_regs
   import tms34010_pkg::*;
 #(

@@ -32,7 +32,6 @@
 //   - no RAM, DSP, derived clock, tristate, or combinational acknowledge loop.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_bus_arbiter
   import tms34010_pkg::*;

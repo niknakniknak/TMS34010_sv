@@ -27,7 +27,6 @@
 // Clock domain: core clock. Reset is synchronous active-high (A0003).
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_bus_timer
   import tms34010_pkg::*;

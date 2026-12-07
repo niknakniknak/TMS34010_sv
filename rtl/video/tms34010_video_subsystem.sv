@@ -28,7 +28,6 @@
 //   1988 TI TMS34010 User's Guide §2.4, §§9.2-9.6, and §9.10.1.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_video_subsystem
   import tms34010_pkg::*;

@@ -36,7 +36,6 @@
 //   third_party/TMS34010_Info/bibliography/hdl-reimplementation/03-registers.md
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 module tms34010_regfile
   import tms34010_pkg::*;
 (

@@ -23,7 +23,6 @@
 //   - no RAM, DSP, derived clock, or combinational ready/ack loop.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_host_if
   import tms34010_pkg::*;

@@ -22,7 +22,6 @@
 // Single clock, synchronous active-high reset (project convention A0003).
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 module tms34010_divider
   import tms34010_pkg::*;
 (

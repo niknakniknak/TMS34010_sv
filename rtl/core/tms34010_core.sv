@@ -27,7 +27,6 @@
 //              1988_TI_TMS34010_Users_Guide.pdf
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 module tms34010_core
   import tms34010_pkg::*;
 #(

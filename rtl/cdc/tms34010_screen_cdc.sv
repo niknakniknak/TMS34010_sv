@@ -16,7 +16,6 @@
 // asynchronous and cut/waive the stable MCP payload path only.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_screen_cdc
   import tms34010_pkg::*;

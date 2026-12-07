@@ -33,7 +33,6 @@
 //   1988 TI TMS34010 User's Guide pages 6-17..6-24 and §9.10.1.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 module tms34010_display_addr
   import tms34010_pkg::*;
 (

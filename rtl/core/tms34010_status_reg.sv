@@ -24,7 +24,6 @@
 //   - No latches, no `/`, no `%`, no `initial`, no loops.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 module tms34010_status_reg
   import tms34010_pkg::*;
 (

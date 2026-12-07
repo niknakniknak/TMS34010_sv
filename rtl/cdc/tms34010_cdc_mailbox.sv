@@ -16,7 +16,6 @@
 // synchronizer chains, and cut/waive only the protocol-protected payload path.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_cdc_mailbox #(
   parameter int WIDTH = 1

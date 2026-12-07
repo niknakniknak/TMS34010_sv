@@ -34,7 +34,6 @@
 //     11-interrupts-reset.md, §"Reset"
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 module tms34010_pc
   import tms34010_pkg::*;
 #(

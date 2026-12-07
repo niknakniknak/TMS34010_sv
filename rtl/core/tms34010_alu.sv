@@ -43,7 +43,6 @@
 //   - No `/`, no `%`, no loops, no `initial`.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 module tms34010_alu
   import tms34010_pkg::*;
 (

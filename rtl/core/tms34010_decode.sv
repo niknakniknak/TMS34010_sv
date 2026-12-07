@@ -27,7 +27,6 @@
 //   - No `/`, no `%`, no loops, no `initial`.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 module tms34010_decode
   import tms34010_pkg::*;
 (

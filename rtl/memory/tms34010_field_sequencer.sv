@@ -27,7 +27,6 @@
 // may retain `word_req_o` while changing to the next acknowledged payload.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_field_sequencer
   import tms34010_pkg::*;

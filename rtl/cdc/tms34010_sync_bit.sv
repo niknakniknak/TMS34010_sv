@@ -11,7 +11,6 @@
 // bits are never treated as a coherent multi-bit value.
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 
 module tms34010_sync_bit #(
   parameter logic RESET_VALUE = 1'b0

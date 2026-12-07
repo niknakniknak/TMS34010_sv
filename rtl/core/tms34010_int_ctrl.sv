@@ -25,7 +25,6 @@
 //   §8.3/§8.4, Table 8-2 (External Interrupt Vectors) / Table 8-3 (Internal).
 // -----------------------------------------------------------------------------
 
-`default_nettype none
 module tms34010_int_ctrl
   import tms34010_pkg::*;
 (
